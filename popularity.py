@@ -87,7 +87,7 @@ def load(game):
             if r["sales"] in ("", "0"):
                 continue
             out.append({"id": r["id"], "main": [int(r[f"n{i}"]) for i in range(1, M + 1)], "extra": [],
-                        "tickets": int(r["sales"]) / price, "n": {nm: int(r[f"t{k}"]) for nm, k in tiers.items()},
+                        "tickets": int(r["sales"]) / price, "n": {nm: int(r[f"t{k}"]) if r.get(f"t{k}", "") != "" else None for nm, k in tiers.items()},
                         "prize": int(r["m1"] or 0)})
     return out
 
@@ -187,7 +187,7 @@ def prepare(game, tier):
 
 
 def _prepare(game, tier):
-    rows = load(game)
+    rows = [r for r in load(game) if r["n"][tier] is not None]   # 2026-11 起日本接口只给头奖注数，低等奖缺数据的回跳过
     p = tier_probs(game)[tier]
     n = np.array([r["n"][tier] for r in rows], float)
     e0 = np.array([r["tickets"] * p for r in rows])

@@ -1,0 +1,75 @@
+{
+ "id": "1416",
+ "hot": [
+  31
+ ],
+ "tickets": [
+  {
+   "main": [
+    20,
+    21,
+    23,
+    27,
+    31
+   ],
+   "extra": [],
+   "mult": 1.2595,
+   "popularity": 0.668,
+   "prize_factor": 1.294
+  },
+  {
+   "main": [
+    14,
+    27,
+    28,
+    30,
+    31
+   ],
+   "extra": [],
+   "mult": 1.2635,
+   "popularity": 0.681,
+   "prize_factor": 1.278
+  },
+  {
+   "main": [
+    21,
+    23,
+    25,
+    30,
+    31
+   ],
+   "extra": [],
+   "mult": 1.2601,
+   "popularity": 0.664,
+   "prize_factor": 1.3
+  },
+  {
+   "main": [
+    14,
+    21,
+    22,
+    30,
+    31
+   ],
+   "extra": [],
+   "mult": 1.3006,
+   "popularity": 0.711,
+   "prize_factor": 1.242
+  },
+  {
+   "main": [
+    20,
+    23,
+    28,
+    30,
+    31
+   ],
+   "extra": [],
+   "mult": 1.2203,
+   "popularity": 0.662,
+   "prize_factor": 1.302
+  }
+ ],
+ "a_value": 1.419,
+ "b_value": 1.6173
+}
