@@ -557,8 +557,9 @@ def pick(only=None, save=True):
                                           "a_value": round(ea, 4), "b_value": round(eb, 4)}, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"{game} 第{issue}：A 期望值 ×{ea:.3f}（概率 ×{am.mean():.3f}，奖金 ×{av.mean():.3f}）；"
               f"B 期望值 ×{eb:.3f}（概率 ×{bm.mean():.3f}，奖金 ×{bv.mean():.3f}）", flush=True)
+        print(f"【推荐购买】{game} 第{issue} 期（B 轨，2026-12-06 起为正式选号；A 轨降为对照）：")
         for m_, e_ in zip(chosen, exs):
-            print("   B:", fmt(m_, e_))
+            print("   推荐:", fmt(m_, e_))
     if not only:
         (ROOT / "report_popularity_picks.md").write_text("\n".join(out + summary + detail) + "\n", encoding="utf-8")
         print("→ report_popularity_picks.md")

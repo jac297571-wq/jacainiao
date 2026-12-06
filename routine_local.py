@@ -83,14 +83,14 @@ def dlt(no_wait):
     if not R.wait_for([("scripts/fetch.py",), ("scripts/fetch_ballset.py",)],
                       lambda: last_csv("data/dlt_history.csv", "date") == today, "大乐透", no_wait):
         return R
-    R.summary += ["A 轨上期 " + ln for ln in last_block(R.sh("cifulucky.py", "check"), r"^\d{5}: 开奖")]
+    R.summary += ["A 轨（对照）上期 " + ln for ln in last_block(R.sh("cifulucky.py", "check"), r"^\d{5}: 开奖")]
     R.sh("cifulucky.py", "watch")
     R.sh("cifulucky.py", "sprt", keep=r"^累计")
-    R.sh("cifulucky.py", "pick", keep=r"合计头奖概率|^\s+[1-5]\. ")
+    R.sh("cifulucky.py", "pick", keep=r"合计头奖概率")       # A 轨降为对照：只在汇报里留合计
     R.sh("radar.py", keep=r"证明档告警")
     R.sh("popularity.py", "track", keep=r"大乐透：|【判定】")
     R.sh("popularity.py", "checkb", "大乐透", keep=r"B 轨")
-    R.sh("popularity.py", "pick", "大乐透", keep=r"期望值|^\s+B:")
+    R.sh("popularity.py", "pick", "大乐透", keep=r"【推荐购买】|^\s+推荐:|期望值")
     R.sh("pool_pick.py", "check", keep=r"收敛选号第|等$|等\s*$")
     R.sh("pool_pick.py", "pick", keep=r"^前区池|注（合计")
     return R
@@ -101,19 +101,19 @@ def ssq(no_wait):
     today = dt.datetime.now(CN).date().isoformat()
     # ssq_lucky.py pick --update 同时负责抓数和选号；数据没到时先只抓数等待
     for i in range(RETRIES + 1):
-        R.sh("ssq_lucky.py", "pick", "--update", keep=r"合计头奖概率|^\s+[1-5]\. |前瞻检验对象")
+        R.sh("ssq_lucky.py", "pick", "--update", keep=r"合计头奖概率|前瞻检验对象")
         if ssq_last_date() == today:
             break
         if no_wait or i == RETRIES:
             R.summary = ["⚠️ 双色球数据未更新（以上选号基于旧数据，已有文件不会被覆盖）"]
             return R
         time.sleep(WAIT)
-    R.summary += ["A 轨上期 " + ln for ln in last_block(R.sh("ssq_lucky.py", "check"), r"^\d{7}: 开奖")]
+    R.summary += ["A 轨（对照）上期 " + ln for ln in last_block(R.sh("ssq_lucky.py", "check"), r"^\d{7}: 开奖")]
     R.sh("ssq_lucky.py", "sprt", keep=r"^已观察")
     R.sh("radar.py", keep=r"证明档告警|^双色球")
     R.sh("popularity.py", "track", keep=r"双色球：|【判定】")
     R.sh("popularity.py", "checkb", "双色球", keep=r"B 轨")
-    R.sh("popularity.py", "pick", "双色球", keep=r"期望值|^\s+B:")
+    R.sh("popularity.py", "pick", "双色球", keep=r"【推荐购买】|^\s+推荐:|期望值")
     return R
 
 
@@ -133,8 +133,8 @@ def jp(no_wait):
     else:
         R.sh("japan/scripts/fetch_loto.py")
     for g in games:
-        R.summary += [f"{JP_NAMES[g]} A 轨上回 " + ln for ln in last_block(R.sh("japan/jp_lucky.py", g, "check"), r"^第\d+回：开奖")]
-        R.sh("japan/jp_lucky.py", g, "pick", keep=r"合计头奖概率|^\s+[1-5]\. ")
+        R.summary += [f"{JP_NAMES[g]} A 轨（对照）上回 " + ln for ln in last_block(R.sh("japan/jp_lucky.py", g, "check"), r"^第\d+回：开奖")]
+        R.sh("japan/jp_lucky.py", g, "pick", keep=r"合计头奖概率")
         if g != "loto6":
             R.sh("japan/jp_lucky.py", g, "sprt", keep=r"^已观察")
     R.sh("radar.py", keep=r"证明档告警")
@@ -144,7 +144,7 @@ def jp(no_wait):
     for g in games:
         R.sh("popularity.py", "track", keep=JP_NAMES[g] + "：|【判定】")
         R.sh("popularity.py", "checkb", JP_NAMES[g], keep=r"B 轨")
-        R.sh("popularity.py", "pick", JP_NAMES[g], keep=r"期望值|^\s+B:")
+        R.sh("popularity.py", "pick", JP_NAMES[g], keep=r"【推荐购买】|^\s+推荐:|期望值")
     R.quiet = not games and not alarms
     return R
 
