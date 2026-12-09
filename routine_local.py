@@ -132,6 +132,12 @@ def jp(no_wait):
             games = []
     else:
         R.sh("japan/scripts/fetch_loto.py")
+    # 补跑：网站更新晚、当天没抓到的回，之后哪天抓到了就补核对和选号（看“最新一回的下一回”有没有选号文件）
+    for g in JP_NAMES:
+        nxt = int(last_csv(f"japan/data/{g}.csv", "id")) + 1
+        if g not in games and not (ROOT / "japan" / "picks" / g / f"{nxt}.json").exists():
+            games.append(g)
+            R.summary.append(f"（补跑 {JP_NAMES[g]}：网站更新晚，当天没抓到）")
     for g in games:
         R.summary += [f"{JP_NAMES[g]} A 轨（对照）上回 " + ln for ln in last_block(R.sh("japan/jp_lucky.py", g, "check"), r"^第\d+回：开奖")]
         R.sh("japan/jp_lucky.py", g, "pick", keep=r"合计头奖概率")
