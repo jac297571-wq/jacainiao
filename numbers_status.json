@@ -1,30 +1,30 @@
 {
  "ナンバーズ3": {
-  "latest": "7135",
-  "date": "2026-12-14",
-  "payout_median": 86650.0,
+  "latest": "7136",
+  "date": "2026-12-15",
+  "payout_median": 86150.0,
   "threshold": 0.849,
   "alarm": false,
-  "wheel_chi2": 17.4,
+  "wheel_chi2": 17.8,
   "wheel_threshold": 30.5,
   "wheel_alarm": false,
   "windows": [
    {
     "W": 100,
     "best": "118",
-    "ev": 0.823,
-    "p_ev_gt_1": 0.235
+    "ev": 0.818,
+    "p_ev_gt_1": 0.232
    },
    {
     "W": 300,
     "best": "613",
-    "ev": 0.796,
-    "p_ev_gt_1": 0.138
+    "ev": 0.807,
+    "p_ev_gt_1": 0.151
    },
    {
     "W": 1000,
     "best": "130",
-    "ev": 0.605,
+    "ev": 0.601,
     "p_ev_gt_1": 0.0
    }
   ],
@@ -32,19 +32,19 @@
    {
     "W": 100,
     "best": "18",
-    "ev": 0.67,
-    "p_ev_gt_1": 0.053
+    "ev": 0.666,
+    "p_ev_gt_1": 0.052
    },
    {
     "W": 300,
     "best": "13",
-    "ev": 0.62,
+    "ev": 0.616,
     "p_ev_gt_1": 0.004
    },
    {
     "W": 1000,
     "best": "30",
-    "ev": 0.534,
+    "ev": 0.531,
     "p_ev_gt_1": 0.0
    }
   ],
@@ -52,30 +52,30 @@
   "mini_alarm": false
  },
  "ナンバーズ4": {
-  "latest": "7135",
-  "date": "2026-12-14",
+  "latest": "7136",
+  "date": "2026-12-15",
   "payout_median": 972550.0,
   "threshold": 0.969,
   "alarm": false,
-  "wheel_chi2": 23.7,
+  "wheel_chi2": 24.1,
   "wheel_threshold": 28.6,
   "wheel_alarm": false,
   "windows": [
    {
     "W": 100,
-    "best": "2900",
-    "ev": 1.581,
-    "p_ev_gt_1": 0.848
+    "best": "2100",
+    "ev": 1.512,
+    "p_ev_gt_1": 0.813
    },
    {
     "W": 300,
     "best": "9501",
-    "ev": 1.237,
-    "p_ev_gt_1": 0.747
+    "ev": 1.261,
+    "p_ev_gt_1": 0.771
    },
    {
     "W": 1000,
-    "best": "2394",
+    "best": "2194",
     "ev": 0.974,
     "p_ev_gt_1": 0.414
    }
