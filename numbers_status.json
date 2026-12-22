@@ -1,50 +1,50 @@
 {
  "ナンバーズ3": {
-  "latest": "7140",
-  "date": "2026-12-21",
-  "payout_median": 86600.0,
+  "latest": "7141",
+  "date": "2026-12-22",
+  "payout_median": 87800.0,
   "threshold": 0.849,
   "alarm": false,
-  "wheel_chi2": 19.8,
+  "wheel_chi2": 20.0,
   "wheel_threshold": 30.5,
   "wheel_alarm": false,
   "windows": [
    {
     "W": 100,
-    "best": "182",
-    "ev": 0.938,
-    "p_ev_gt_1": 0.372
+    "best": "180",
+    "ev": 0.906,
+    "p_ev_gt_1": 0.333
    },
    {
     "W": 300,
     "best": "683",
-    "ev": 0.869,
-    "p_ev_gt_1": 0.247
+    "ev": 0.881,
+    "p_ev_gt_1": 0.265
    },
    {
     "W": 1000,
     "best": "130",
-    "ev": 0.609,
+    "ev": 0.617,
     "p_ev_gt_1": 0.0
    }
   ],
   "mini": [
    {
     "W": 100,
-    "best": "82",
-    "ev": 0.728,
-    "p_ev_gt_1": 0.094
+    "best": "80",
+    "ev": 0.701,
+    "p_ev_gt_1": 0.077
    },
    {
     "W": 300,
     "best": "83",
-    "ev": 0.649,
-    "p_ev_gt_1": 0.009
+    "ev": 0.656,
+    "p_ev_gt_1": 0.011
    },
    {
     "W": 1000,
     "best": "30",
-    "ev": 0.534,
+    "ev": 0.544,
     "p_ev_gt_1": 0.0
    }
   ],
@@ -52,32 +52,32 @@
   "mini_alarm": false
  },
  "ナンバーズ4": {
-  "latest": "7140",
-  "date": "2026-12-21",
-  "payout_median": 969350.0,
+  "latest": "7141",
+  "date": "2026-12-22",
+  "payout_median": 970550.0,
   "threshold": 0.969,
   "alarm": false,
-  "wheel_chi2": 24.4,
+  "wheel_chi2": 23.5,
   "wheel_threshold": 28.6,
   "wheel_alarm": false,
   "windows": [
    {
     "W": 100,
     "best": "2100",
-    "ev": 1.637,
-    "p_ev_gt_1": 0.862
+    "ev": 1.699,
+    "p_ev_gt_1": 0.884
    },
    {
     "W": 300,
     "best": "9501",
-    "ev": 1.185,
-    "p_ev_gt_1": 0.682
+    "ev": 1.212,
+    "p_ev_gt_1": 0.713
    },
    {
     "W": 1000,
     "best": "2194",
-    "ev": 0.978,
-    "p_ev_gt_1": 0.418
+    "ev": 0.965,
+    "p_ev_gt_1": 0.387
    }
   ]
  }
